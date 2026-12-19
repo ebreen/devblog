@@ -1,112 +1,78 @@
 ---
-import { getCollection } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import {
-  BLOG_FIXTURE_LEGACY_EMPTY_PARAM,
-  BLOG_FIXTURE_LEGACY_SCHEMA_INVALID_PARAM,
-  BLOG_FIXTURE_QUERY_PARAM,
-  BLOG_FIXTURE_SCHEMA_INVALID_VALUE,
-  BLOG_FIXTURE_ZERO_VALID_VALUE,
-  BLOG_SCHEMA_INVALID_ENTRY_ROUTE
-} from "../../lib/blogFixtures";
-import { formatBlogDate, getReadingTime, sortBlogEntries } from "../../lib/blog";
+import { formatBlogDate, getReadingTime, loadBlogEntries } from "../../lib/blog";
 
-const entries = sortBlogEntries(await getCollection("blog"));
+const entries = await loadBlogEntries();
 const hasEntries = entries.length > 0;
 ---
 
-<BaseLayout title="Blog" description="Field notes from Eirik Breen on infrastructure, homelabs, software, and useful AI.">
+<BaseLayout
+  title="Notes"
+  titleNo="Notater"
+  description="Technical notes from Eirik Breen on Linux, hardware security, PCI DSS, and compliance-safe AI infrastructure."
+>
   <section class="blog-page">
     <header class="page-head">
-      <h1 class="page-title">Things worth writing down.</h1>
-      <p class="page-meta" data-blog-tally>
-        field notes · {entries.length} {entries.length === 1 ? "note" : "notes"}, newest first
+      <h1 class="page-title" data-lang-content="en">Notes.</h1>
+      <h1 class="page-title" data-lang-content="no">Notater.</h1>
+
+      {
+        hasEntries && (
+          <>
+            <p class="page-meta" data-lang-content="en">
+              technical notes · {entries.length} {entries.length === 1 ? "note" : "notes"}, newest first
+            </p>
+            <p class="page-meta" data-lang-content="no">
+              fagnotater · {entries.length} {entries.length === 1 ? "notat" : "notater"}, nyeste først
+            </p>
+          </>
+        )
+      }
+
+      <p class="page-lede" data-lang-content="en">
+        Occasional technical notes on Linux systems, hardware security, PCI DSS, and compliance-safe AI infrastructure.
       </p>
-      <p class="page-lede">Occasional notes on infrastructure, the homelab, small software, and useful AI.</p>
+      <p class="page-lede" data-lang-content="no">
+        Tekniske notater om Linux-systemer, maskinvaresikkerhet, PCI DSS og trygg AI-infrastruktur.
+      </p>
     </header>
 
-    <div class="empty-state" role="status" data-blog-empty-state hidden={hasEntries}>
-      <h2>The notebook is empty.</h2>
-      <p>No posts are available yet. Check back after the next rabbit hole.</p>
-    </div>
-
-    <ol class="blog-list" data-blog-list hidden={!hasEntries}>
-      {entries.map((entry) => (
-        <li class="post-item">
-          <article>
-            <h2><a href={`/blog/${entry.slug}`}>{entry.data.title}</a></h2>
-            <div class="post-details">
-              <p class="post-meta">
-                <time datetime={entry.data.date.toISOString()}>{formatBlogDate(entry.data.date)}</time>
-                <span aria-hidden="true">·</span>
-                <span>{getReadingTime(entry)}</span>
-              </p>
-              {entry.data.tags.length > 0 && (
-                <ul class="post-tags" aria-label="Tags">
-                  {entry.data.tags.map((tag) => <li>{tag}</li>)}
-                </ul>
-              )}
-            </div>
-          </article>
-        </li>
-      ))}
-    </ol>
-
-    <div class="fixture-note" data-blog-schema-invalid-fixture hidden>
-      <p>
-        Schema-invalid route fixture active. Use this deterministic route to validate not-found semantics for a
-        schema-invalid entry slug.
-      </p>
-      <a href={BLOG_SCHEMA_INVALID_ENTRY_ROUTE}>Open fixture route</a>
-    </div>
+    {
+      !hasEntries ? (
+        <div class="empty-state" role="status" data-blog-empty-state>
+          <p data-lang-content="en">No notes published yet.</p>
+          <p data-lang-content="no">Ingen innlegg publisert ennå.</p>
+        </div>
+      ) : (
+        <ol class="blog-list" data-blog-list>
+          {entries.map((entry) => (
+            <li class="post-item">
+              <article>
+                <h2>
+                  <a href={`/blog/${entry.id}`}>{entry.data.title}</a>
+                </h2>
+                <div class="post-details">
+                  <p class="post-meta">
+                    <time datetime={entry.data.date.toISOString()}>{formatBlogDate(entry.data.date)}</time>
+                    <span aria-hidden="true">·</span>
+                    <span>{getReadingTime(entry)}</span>
+                  </p>
+                  {entry.data.tags.length > 0 && (
+                    <ul class="post-tags" aria-label="Tags">
+                      {entry.data.tags.map((tag) => (
+                        <li>{tag}</li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              </article>
+            </li>
+          ))}
+        </ol>
+      )
+    }
   </section>
 </BaseLayout>
-
-<script
-  is:inline
-  define:vars={{
-    BLOG_FIXTURE_QUERY_PARAM,
-    BLOG_FIXTURE_ZERO_VALID_VALUE,
-    BLOG_FIXTURE_SCHEMA_INVALID_VALUE,
-    BLOG_FIXTURE_LEGACY_EMPTY_PARAM,
-    BLOG_FIXTURE_LEGACY_SCHEMA_INVALID_PARAM
-  }}
->
-  const searchParams = new URLSearchParams(window.location.search);
-  const fixtureMode = searchParams.get(BLOG_FIXTURE_QUERY_PARAM);
-
-  const runZeroValidFixture =
-    fixtureMode === BLOG_FIXTURE_ZERO_VALID_VALUE || searchParams.get(BLOG_FIXTURE_LEGACY_EMPTY_PARAM) === "1";
-  const runSchemaInvalidFixture =
-    fixtureMode === BLOG_FIXTURE_SCHEMA_INVALID_VALUE ||
-    searchParams.get(BLOG_FIXTURE_LEGACY_SCHEMA_INVALID_PARAM) === "1";
-
-  if (runZeroValidFixture) {
-    const emptyState = document.querySelector("[data-blog-empty-state]");
-    const blogList = document.querySelector("[data-blog-list]");
-    const blogTally = document.querySelector("[data-blog-tally]");
-
-    if (emptyState instanceof HTMLElement) {
-      emptyState.hidden = false;
-    }
-
-    if (blogList instanceof HTMLElement) {
-      blogList.hidden = true;
-    }
-
-    if (blogTally instanceof HTMLElement) {
-      blogTally.hidden = true;
-    }
-  }
-
-  if (runSchemaInvalidFixture) {
-    const schemaInvalidFixture = document.querySelector("[data-blog-schema-invalid-fixture]");
-
-    if (schemaInvalidFixture instanceof HTMLElement) {
-      schemaInvalidFixture.hidden = false;
-    }
-  }
-</script>
 
 <style>
   .blog-page {
@@ -190,40 +156,15 @@ const hasEntries = entries.length > 0;
     margin-right: 0.7rem;
   }
 
-  .empty-state,
-  .fixture-note {
+  .empty-state {
     padding-block: 2rem;
     border-block: 1px solid var(--border);
-  }
-
-  .empty-state h2 {
-    margin: 0 0 0.5rem;
-    color: var(--text);
-    font-family: var(--font-display);
-    font-size: 1.8rem;
-    font-weight: 400;
   }
 
   .empty-state p {
     margin: 0;
     color: var(--muted);
-  }
-
-  .fixture-note {
-    margin-top: 4rem;
-  }
-
-  .fixture-note p {
-    margin: 0 0 0.75rem;
-    color: var(--muted);
-    font-size: 0.78rem;
-    line-height: 1.65;
-  }
-
-  .fixture-note a {
-    color: var(--accent);
-    font-family: var(--font-mono);
-    font-size: 0.68rem;
-    text-underline-offset: 0.25em;
+    font-family: var(--font-sans);
+    font-size: 0.96rem;
   }
 </style>

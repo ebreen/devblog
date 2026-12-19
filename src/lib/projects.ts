@@ -1,120 +1,143 @@
 export type ProjectStatus = "soon" | "live" | "in-progress" | "open-source";
-
-export type ProjectImage = {
-  src: string;
-  alt: string;
-  width: number;
-  height: number;
-  caption?: string;
-};
+export type ProjectTier = "featured" | "archive";
 
 export type Project = {
   id: string;
   title: string;
+  tier: ProjectTier;
   category: string;
+  categoryNo: string;
   status: ProjectStatus;
   summary: string;
+  summaryNo: string;
   technologies: string[];
-  /** Omitted while a project is unreleased. */
+  /** Omitted while a repository is private or unreleased. */
   href?: string;
   linkLabel?: string;
-  homeTitle?: string;
-  homeCopy?: string[];
-  image?: ProjectImage;
+  linkLabelNo?: string;
+  pendingNoteEn?: string;
+  pendingNoteNo?: string;
 };
 
 export const projects: Project[] = [
   {
-    id: "baton",
-    title: "Baton",
-    category: "macOS app",
-    status: "soon",
+    id: "cloudmount",
+    title: "CloudMount",
+    tier: "featured",
+    category: "macOS storage utility",
+    categoryNo: "macOS-lagringsverktøy",
+    status: "open-source",
     summary:
-      "An inbox and a voice remote for coding agents on macOS. A tab on the screen edge keeps a dot for every agent: blue while it works, amber when it needs you, green when it is done. Their questions land in one inbox and you answer with a single key, or double-tap \u2325 and say what you need. Claude Code, Codex, OpenCode, and Pi run through herdr; Baton reads their state and passes your words along.",
-    technologies: ["swift", "macos", "agents", "on-device speech"],
-    homeTitle: "baton",
-    homeCopy: [
-      "an inbox and a voice remote for all your coding agents, on macos.",
-      "answer with one key, or double-tap option and just say it."
-    ],
-    image: {
-      src: "/made/baton-inbox.webp",
-      alt: "Baton's inbox card over a desktop: claude-7 asks which layout to use for a pricing page, with three numbered answers, and the edge toolbar beside it shows one dot per agent.",
-      width: 1040,
-      height: 1000,
-      caption: "An agent is waiting. Press 1, 2, or 3 to answer from wherever you are."
-    }
+      "macOS menu-bar utility mounting Backblaze B2 buckets as native Finder volumes via Apple's FSKit. Buckets behave like standard local folders—no FUSE dependency and no kernel extensions.",
+    summaryNo:
+      "macOS-verktøy i menylinjen som monterer Backblaze B2-bøtter som vanlige Finder-volumer via Apples FSKit. Bøttene fungerer som lokale mapper helt uten FUSE eller kjerneutvidelser.",
+    technologies: ["swift", "fskit", "macos", "backblaze-b2"],
+    href: "https://github.com/ebreen/cloudmount",
+    linkLabel: "View repository",
+    linkLabelNo: "Se kildekode"
   },
   {
     id: "modeltable",
     title: "ModelTable",
-    category: "LLM prices",
+    tier: "featured",
+    category: "LLM pricing tracker",
+    categoryNo: "LLM-prisoversikt",
     status: "live",
     summary:
-      "Live LLM prices. First-party catalogs scrape every 15 minutes, marketplace lists every 5. One Cloudflare Worker, KV, edge cache. Three JS files, zero runtime npm, no build.",
-    technologies: ["cloudflare", "workers", "kv", "javascript"],
+      "Live LLM pricing tracker scraping first-party provider pages and marketplace catalogs on one zero-npm Cloudflare Worker backed by KV and edge caching.",
+    summaryNo:
+      "Sanntidsoversikt over LLM-priser som henter prisdata direkte fra leverandører og markedsplasser på én Cloudflare Worker uten npm-avhengigheter, med KV og edge-caching.",
+    technologies: ["cloudflare-workers", "kv", "edge-cache", "javascript"],
     href: "https://modeltable.dev",
     linkLabel: "Open modeltable.dev",
-    homeTitle: "modeltable.dev",
-    homeCopy: [
-      "live model prices from providers, full scrape every 15 minutes, marketplace lists every 5.",
-      "one worker, KV, edge cache.",
-      "three JS files, zero runtime npm, no build."
-    ]
-  },
-  {
-    id: "pixelwitness",
-    title: "PixelWitness",
-    category: "Browser extension",
-    status: "in-progress",
-    summary:
-      "A Chrome extension that scores images on a page for likely AI generation. Decoding, three local models, and metadata checks all run in the browser, so the image never leaves the machine.",
-    technologies: ["chrome-extension", "onnx", "privacy", "ai"],
-    href: "https://github.com/ebreen/pixelwitness"
+    linkLabelNo: "Åpne modeltable.dev"
   },
   {
     id: "parrot-windows",
     title: "Parrot for Windows",
+    tier: "archive",
     category: "Windows utility",
+    categoryNo: "Windows-verktøy",
     status: "open-source",
     summary:
-      "Push-to-talk dictation that stays on the computer. Hold a key, speak, release, and it types where the cursor is. Transcription is local, with CUDA or Vulkan when a GPU is there, and CPU if not.",
-    technologies: ["windows", "csharp", "whisper", "nvidia"],
-    href: "https://github.com/ebreen/parrot-windows"
+      "Local push-to-talk dictation utility for Windows. Hold a shortcut to speak, release to transcribe locally on GPU (CUDA or Vulkan) or CPU, and insert text directly at the active cursor without audio leaving the machine.",
+    summaryNo:
+      "Lokalt trykk-og-snakk-dikteringsverktøy for Windows. Hold inne en hurtigtast for å snakke, slipp for lokal transkribering på GPU (CUDA eller Vulkan) eller CPU, og sett teksten rett inn ved markøren uten at lyd forlater maskinen.",
+    technologies: ["windows", "csharp", "whisper", "cuda"],
+    href: "https://github.com/ebreen/parrot-windows",
+    linkLabel: "View repository",
+    linkLabelNo: "Se kildekode"
+  },
+  {
+    id: "pixelwitness",
+    title: "PixelWitness",
+    tier: "archive",
+    category: "Browser extension",
+    categoryNo: "Nettleserutvidelse",
+    status: "in-progress",
+    summary:
+      "Chrome extension that inspects page images for signs of synthetic generation. Image decoding, local ONNX model inference, and metadata checks all execute in the browser so inspected files never leave the device.",
+    summaryNo:
+      "Chrome-utvidelse som analyserer bilder på nettsider for tegn på syntetisk generering. Bildeavkoding, lokal ONNX-inferens og metadatakontroller kjører i nettleseren slik at filene aldri forlater enheten.",
+    technologies: ["chrome-extension", "onnx", "local-inference"],
+    href: "https://github.com/ebreen/pixelwitness",
+    linkLabel: "View repository",
+    linkLabelNo: "Se kildekode"
   },
   {
     id: "shield-airplay",
     title: "Shield AirPlay",
-    category: "Android TV",
+    tier: "archive",
+    category: "Android TV receiver",
+    categoryNo: "Android TV-mottaker",
     status: "open-source",
     summary:
-      "An AirPlay receiver for NVIDIA Shield and Android TV without ads, accounts, or analytics. Screen mirroring, HLS video, and local audio. GPLv3, based on android-airplay-server / UxPlay.",
+      "Open-source AirPlay receiver for NVIDIA Shield and Android TV supporting screen mirroring, HLS video, and local audio playback without ads, accounts, or analytics (GPLv3).",
+    summaryNo:
+      "Åpen AirPlay-mottaker for NVIDIA Shield og Android TV med skjermspeiling, HLS-video og lokal lydavspilling — helt uten reklame, brukerkontoer eller telemetri (GPLv3).",
     technologies: ["kotlin", "android-tv", "airplay", "nvidia-shield"],
-    href: "https://github.com/ebreen/shield-airplay"
+    href: "https://github.com/ebreen/shield-airplay",
+    linkLabel: "View repository",
+    linkLabelNo: "Se kildekode"
   },
   {
-    id: "cloudmount",
-    title: "CloudMount",
+    id: "baton",
+    title: "Baton",
+    tier: "archive",
     category: "macOS utility",
+    categoryNo: "macOS-verktøy",
     status: "in-progress",
     summary:
-      "A menu-bar app that mounts Backblaze B2 buckets as Finder volumes through Apple’s FSKit. The bucket looks like a normal folder. No FUSE, no kernel extensions. macOS 26 and newer.",
-    technologies: ["swift", "fskit", "macos", "backblaze-b2"],
-    href: "https://github.com/ebreen/cloudmount"
-  },
-  {
-    id: "solana-agent-toolkit",
-    title: "Solana Agent Toolkit",
-    category: "Agent tools",
-    status: "open-source",
-    summary:
-      "Twenty-seven JavaScript tools for common Solana work: wallets, tokens, Jupiter swaps, yield, NFTs, and DCA. Built so an agent can call the chain without a one-off wrapper for every RPC.",
-    technologies: ["javascript", "solana", "agents", "web3"],
-    href: "https://github.com/ebreen/solana-agent-toolkit"
+      "Menu-bar status tray and keyboard inbox for local coding agents on macOS, grouping pending terminal prompts into one compact queue.",
+    summaryNo:
+      "Statusvisning i menylinjen og tastaturinnboks for lokale kodeagenter på macOS som samler ventende terminalspørsmål i én kompakt kø.",
+    technologies: ["swift", "macos", "cli-agents"],
+    pendingNoteEn: "Private repository",
+    pendingNoteNo: "Privat kodelager"
   }
 ];
 
-export function projectStatusLabel(status: ProjectStatus): string {
+export const featuredProjects: Project[] = projects.filter((project) => project.tier === "featured");
+export const archiveProjects: Project[] = projects.filter((project) => project.tier === "archive");
+
+export function projectStatusLabel(status: ProjectStatus, lang: "en" | "no" = "en"): string {
+  if (lang === "no") {
+    switch (status) {
+      case "soon":
+        return "kommer snart";
+      case "live":
+        return "i drift";
+      case "in-progress":
+        return "under arbeid";
+      case "open-source":
+        return "åpen kildekode";
+      default: {
+        const _exhaustive: never = status;
+        return _exhaustive;
+      }
+    }
+  }
+
   switch (status) {
     case "soon":
       return "coming soon";
@@ -131,12 +154,11 @@ export function projectStatusLabel(status: ProjectStatus): string {
   }
 }
 
-export function projectLinkLabel(project: Project): string {
+export function projectLinkLabel(project: Project, lang: "en" | "no" = "en"): string {
+  if (lang === "no") {
+    return project.linkLabelNo ?? "Se kildekode";
+  }
   return project.linkLabel ?? "View repository";
-}
-
-export function getLatestCreation(list = projects): Project | undefined {
-  return list.find((project) => project.homeTitle) ?? list[0];
 }
 
 /** Where a project points: its own site or repo, or its entry on the made page. */

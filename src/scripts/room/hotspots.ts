@@ -111,7 +111,7 @@ export const hotspots: Hotspot[] = [
     y: 2.1,
     radius: 1.3,
     title: "the shelf",
-    lines: ["notes on linux, homelabs, ai,", "and other ideas that seemed good at midnight."],
+    lines: ["technical notes on linux, security infrastructure,", "and practical ai workflows."],
     feed: "posts",
     feedHeading: "newest on the shelf",
     link: { href: "/blog", label: "read the notes" },

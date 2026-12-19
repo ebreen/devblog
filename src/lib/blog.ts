@@ -1,6 +1,7 @@
-import type { CollectionEntry } from "astro:content";
+import { getCollection, type CollectionEntry } from "astro:content";
 
 const WORDS_PER_MINUTE = 200;
+const blogMarkdownFiles = import.meta.glob("../content/blog/**/*.{md,mdx}");
 
 export const sortBlogEntries = (entries: CollectionEntry<"blog">[]) =>
   [...entries].sort((entryA, entryB) => {
@@ -9,8 +10,16 @@ export const sortBlogEntries = (entries: CollectionEntry<"blog">[]) =>
       return dateDifference;
     }
 
-    return entryA.slug.localeCompare(entryB.slug, "en");
+    return entryA.id.localeCompare(entryB.id, "en");
   });
+
+export const loadBlogEntries = async (): Promise<CollectionEntry<"blog">[]> => {
+  if (Object.keys(blogMarkdownFiles).length === 0) {
+    return [];
+  }
+
+  return sortBlogEntries(await getCollection("blog"));
+};
 
 export const formatBlogDate = (value: Date) =>
   new Intl.DateTimeFormat("en-GB", {
@@ -25,7 +34,8 @@ export const getReadingTime = (entry: CollectionEntry<"blog">) => {
     return explicitReadingTime;
   }
 
-  const words = entry.body.trim().split(/\s+/u).filter(Boolean).length;
+  const body = entry.body ?? "";
+  const words = body.trim().split(/\s+/u).filter(Boolean).length;
   const minutes = Math.max(1, Math.ceil(words / WORDS_PER_MINUTE));
   return `${minutes} min read`;
 };

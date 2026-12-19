@@ -1,28 +1,27 @@
 ---
-import type { CollectionEntry } from "astro:content";
-import { getCollection } from "astro:content";
+import { render, type CollectionEntry } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { formatBlogDate, getReadingTime, sortBlogEntries } from "../../lib/blog";
+import { formatBlogDate, getReadingTime, loadBlogEntries } from "../../lib/blog";
 
 type Props = {
   entry: CollectionEntry<"blog">;
 };
 
 export async function getStaticPaths() {
-  const entries = sortBlogEntries(await getCollection("blog"));
+  const entries = await loadBlogEntries();
   return entries.map((entry) => ({
-    params: { slug: entry.slug },
+    params: { slug: entry.id },
     props: { entry }
   }));
 }
 
 const { entry } = Astro.props as Props;
-const { Content } = await entry.render();
+const { Content } = await render(entry);
 ---
 
 <BaseLayout title={entry.data.title}>
   <article class="post-page">
-    <a class="back-link" href="/blog"><span aria-hidden="true">←</span> All field notes</a>
+    <a class="back-link" href="/blog"><span aria-hidden="true">←</span> All notes</a>
 
     <header class="post-header">
       <h1>{entry.data.title}</h1>
@@ -48,7 +47,7 @@ const { Content } = await entry.render();
 
     <footer class="post-footer">
       <p>End of note.</p>
-      <a href="/blog">Read the other field notes</a>
+      <a href="/blog">Back to notes</a>
     </footer>
   </article>
 </BaseLayout>

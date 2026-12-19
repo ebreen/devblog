@@ -3,39 +3,79 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import { resumeProfile } from "../lib/resume";
 ---
 
-<BaseLayout title="Contact" description="Get in touch with Eirik Breen, senior systems consultant in Oslo.">
+<BaseLayout
+  title="Contact"
+  titleNo="Kontakt"
+  description="Get in touch with Eirik Breen, senior systems consultant in Oslo."
+>
   <section class="page contact-page">
-    <header class="page-head">
-      <h1 class="page-title">Good conversations welcome.</h1>
-      <p class="page-meta">oslo · replies arrive between terminal sessions</p>
-      <p class="page-lede">
-        Platform work, PCI Linux, GitOps, network HSMs, homelab notes, or an AI workflow that is actually useful. My
-        inbox is open.
-      </p>
-    </header>
+    <div data-lang-content="en">
+      <header class="page-head">
+        <h1 class="page-title">Good conversations welcome.</h1>
+        <p class="page-meta">oslo · replies arrive between terminal sessions</p>
+        <p class="page-lede">
+          Regulated Linux infrastructure, PCI DSS, Thales network HSMs, FreeIPA/mTLS, or compliance-safe AI workflows.
+          My inbox is open.
+        </p>
+      </header>
 
-    <section class="direct" aria-labelledby="direct-route">
-      <h2 class="section-title" id="direct-route">The direct route</h2>
-      <a class="email-address" href={`mailto:${resumeProfile.email}`}>{resumeProfile.email}</a>
-    </section>
+      <section class="direct" aria-labelledby="direct-route-en">
+        <h2 class="section-title" id="direct-route-en">The direct route</h2>
+        <a class="email-address" href={`mailto:${resumeProfile.email}`}>{resumeProfile.email}</a>
+      </section>
 
-    <section class="elsewhere" aria-labelledby="elsewhere-title">
-      <h2 class="section-title" id="elsewhere-title">Elsewhere</h2>
-      <ul class="rule-list">
-        <li>
-          <a href={resumeProfile.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
-          <span>the sensible career version</span>
-        </li>
-        <li>
-          <a href={resumeProfile.github} target="_blank" rel="noreferrer">GitHub</a>
-          <span>code, experiments, loose screws</span>
-        </li>
-        <li>
-          <a href="/resume">The CV</a>
-          <span>dates, employers, the full stack</span>
-        </li>
-      </ul>
-    </section>
+      <section class="elsewhere" aria-labelledby="elsewhere-title-en">
+        <h2 class="section-title" id="elsewhere-title-en">Elsewhere</h2>
+        <ul class="rule-list">
+          <li>
+            <a href={resumeProfile.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
+            <span>roles, background, direct message</span>
+          </li>
+          <li>
+            <a href={resumeProfile.github} target="_blank" rel="noreferrer">GitHub</a>
+            <span>open-source utilities and code</span>
+          </li>
+          <li>
+            <a href="/resume">The CV</a>
+            <span>dates, employers, the full stack</span>
+          </li>
+        </ul>
+      </section>
+    </div>
+
+    <div data-lang-content="no">
+      <header class="page-head">
+        <h1 class="page-title">Gode samtaler er alltid velkomne.</h1>
+        <p class="page-meta">oslo · svar kommer mellom terminaløktene</p>
+        <p class="page-lede">
+          Regulert Linux-infrastruktur, PCI DSS, Thales nettverks-HSM, FreeIPA/mTLS eller trygge AI-arbeidsflyter.
+          Innboksen er åpen.
+        </p>
+      </header>
+
+      <section class="direct" aria-labelledby="direct-route-no">
+        <h2 class="section-title" id="direct-route-no">Direkte kontakt</h2>
+        <a class="email-address" href={`mailto:${resumeProfile.email}`}>{resumeProfile.email}</a>
+      </section>
+
+      <section class="elsewhere" aria-labelledby="elsewhere-title-no">
+        <h2 class="section-title" id="elsewhere-title-no">Andre steder</h2>
+        <ul class="rule-list">
+          <li>
+            <a href={resumeProfile.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
+            <span>roller, bakgrunn og direktemelding</span>
+          </li>
+          <li>
+            <a href={resumeProfile.github} target="_blank" rel="noreferrer">GitHub</a>
+            <span>åpen kildekode og systemverktøy</span>
+          </li>
+          <li>
+            <a href="/resume">CV-en</a>
+            <span>datoer, arbeidsgivere og hele stacken</span>
+          </li>
+        </ul>
+      </section>
+    </div>
   </section>
 </BaseLayout>
 

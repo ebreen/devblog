@@ -1,7 +1,6 @@
 ---
-import { getCollection } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { sortBlogEntries } from "../lib/blog";
+import { loadBlogEntries } from "../lib/blog";
 import { projectHref, projects, projectStatusLabel } from "../lib/projects";
 import {
   formatStation,
@@ -15,13 +14,13 @@ import {
   type RoomData
 } from "../scripts/room/hotspots";
 
-const posts = sortBlogEntries(await getCollection("blog")).slice(0, 4);
+const posts = (await loadBlogEntries()).slice(0, 4);
 const shortDate = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short" });
 
 const data: RoomData = {
   posts: posts.map((post) => ({
     title: post.data.title,
-    href: `/blog/${post.slug}`,
+    href: `/blog/${post.id}`,
     meta: shortDate.format(post.data.date).toLowerCase()
   })),
   projects: projects.slice(0, 5).map((project) => ({

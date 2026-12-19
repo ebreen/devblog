@@ -3,34 +3,43 @@ import Analytics from "@vercel/analytics/astro";
 import "../styles/global.css";
 
 type NavItem = {
-  label: "about" | "made" | "cv" | "wrote" | "room" | "email";
+  labelEn: "about" | "made" | "cv" | "wrote" | "room" | "email";
+  labelNo: "om" | "laget" | "cv" | "notater" | "rom" | "e-post";
   href: "/about" | "/projects" | "/resume" | "/blog" | "/room" | "/contact";
 };
 
 type Props = {
   title?: string;
+  titleNo?: string;
   description?: string;
   /** Extra body class for full-bleed surfaces such as the room. */
   bodyClass?: string;
 };
 
 const navItems: NavItem[] = [
-  { label: "about", href: "/about" },
-  { label: "made", href: "/projects" },
-  { label: "cv", href: "/resume" },
-  { label: "wrote", href: "/blog" },
-  { label: "room", href: "/room" },
-  { label: "email", href: "/contact" }
+  { labelEn: "about", labelNo: "om", href: "/about" },
+  { labelEn: "made", labelNo: "laget", href: "/projects" },
+  { labelEn: "cv", labelNo: "cv", href: "/resume" },
+  { labelEn: "wrote", labelNo: "notater", href: "/blog" },
+  { labelEn: "room", labelNo: "rom", href: "/room" },
+  { labelEn: "email", labelNo: "e-post", href: "/contact" }
 ];
 
 const normalizedPath = Astro.url.pathname.replace(/\/+$/, "") || "/";
 const isHome = normalizedPath === "/";
 const {
   title: pageTitle,
-  description = "Eirik Breen, senior systems consultant in Oslo. Notes on Linux, homelabs, software, and AI sidequests.",
+  titleNo: pageTitleNo,
+  description = "Eirik Breen — senior systems consultant in Oslo. Linux, hardware security, PCI DSS, and compliance-safe AI infrastructure.",
   bodyClass
 } = Astro.props as Props;
-const title = pageTitle ? `${pageTitle} — Eirik Breen` : "Eirik Breen — sidequests";
+const titleEn = pageTitle
+  ? `${pageTitle} — Eirik Breen`
+  : "Eirik Breen — Systems & Security Infrastructure";
+const resolvedTitleNo = pageTitleNo ?? pageTitle;
+const titleNb = resolvedTitleNo
+  ? `${resolvedTitleNo} — Eirik Breen`
+  : "Eirik Breen — Systemer og sikkerhetsinfrastruktur";
 const year = new Date().getFullYear();
 const mountainPortrait = "/home-mountain.webp";
 const mountainWide = "/home-mountain-wide.webp";
@@ -40,7 +49,7 @@ const isActive = (href: NavItem["href"]) =>
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" data-lang="en" data-title-en={titleEn} data-title-no={titleNb}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -73,7 +82,34 @@ const isActive = (href: NavItem["href"]) =>
         </>
       )
     }
-    <title>{title}</title>
+    <title>{titleEn}</title>
+    <script is:inline>
+      (function () {
+        var lang = "en";
+        try {
+          var params = new URLSearchParams(window.location.search);
+          var q = params.get("lang");
+          if (q === "no" || q === "en") {
+            lang = q;
+            try {
+              localStorage.setItem("site-lang", lang);
+            } catch {}
+          } else {
+            var stored = localStorage.getItem("site-lang");
+            if (stored === "no" || stored === "en") {
+              lang = stored;
+            }
+          }
+        } catch {}
+        var root = document.documentElement;
+        root.dataset.lang = lang;
+        root.lang = lang;
+        var nextTitle = lang === "no" ? root.dataset.titleNo : root.dataset.titleEn;
+        if (nextTitle) {
+          document.title = nextTitle;
+        }
+      })();
+    </script>
     <Analytics />
     <script is:inline>
       try {
@@ -85,7 +121,10 @@ const isActive = (href: NavItem["href"]) =>
     </script>
   </head>
   <body class:list={[{ "is-home": isHome }, bodyClass]}>
-    <a class="skip-link" href="#main-content">skip to content</a>
+    <a class="skip-link" href="#main-content">
+      <span data-lang-content="en">skip to content</span>
+      <span data-lang-content="no">hopp til innhold</span>
+    </a>
 
     {
       isHome && (
@@ -112,16 +151,29 @@ const isActive = (href: NavItem["href"]) =>
         <nav class="site-nav" aria-label="Primary">
           <ul class="nav-list">
             {
-              navItems.map(({ label, href }, index) => (
+              navItems.map(({ labelEn, labelNo, href }, index) => (
                 <li>
                   <a class="nav-link" href={href} aria-current={isActive(href) ? "page" : undefined}>
-                    {label}
+                    <span data-lang-content="en">{labelEn}</span>
+                    <span data-lang-content="no">{labelNo}</span>
                   </a>
                   {index < navItems.length - 1 && <span aria-hidden="true">/</span>}
                 </li>
               ))
             }
           </ul>
+
+          <button
+            type="button"
+            class="lang-toggle"
+            data-lang-toggle
+            aria-label="Switch language to Norwegian (Bokmål)"
+            aria-pressed="false"
+          >
+            <span class="lang-toggle-opt" data-lang-opt="en">EN</span>
+            <span class="lang-toggle-sep" aria-hidden="true">/</span>
+            <span class="lang-toggle-opt" data-lang-opt="no">NO</span>
+          </button>
         </nav>
       </header>
 
@@ -130,13 +182,17 @@ const isActive = (href: NavItem["href"]) =>
       </main>
 
       <footer class="site-footer">
-        <p>© {year} eirik breen · senior systems consultant, oslo</p>
+        <p data-lang-content="en">© {year} eirik breen · senior systems consultant, oslo</p>
+        <p data-lang-content="no">© {year} eirik breen · senior systemkonsulent, oslo</p>
         <p>
           <a href="https://github.com/ebreen" target="_blank" rel="noreferrer">github</a>
           <span aria-hidden="true">/</span>
           <a href="https://www.linkedin.com/in/eirik-breen" target="_blank" rel="noreferrer">linkedin</a>
           <span aria-hidden="true">/</span>
-          <a href="mailto:me@eirikbreen.com">email</a>
+          <a href="mailto:me@eirikbreen.com">
+            <span data-lang-content="en">email</span>
+            <span data-lang-content="no">e-post</span>
+          </a>
         </p>
       </footer>
     </div>
@@ -153,6 +209,71 @@ const isActive = (href: NavItem["href"]) =>
         }
       </style>
     </noscript>
+
+    <script is:inline>
+      (function () {
+        function syncLangUi(lang) {
+          var root = document.documentElement;
+          root.dataset.lang = lang;
+          root.lang = lang;
+          var nextTitle = lang === "no" ? root.dataset.titleNo : root.dataset.titleEn;
+          if (nextTitle) {
+            document.title = nextTitle;
+          }
+          var isNo = lang === "no";
+          var buttons = document.querySelectorAll("[data-lang-toggle]");
+          for (var i = 0; i < buttons.length; i++) {
+            var btn = buttons[i];
+            btn.setAttribute("aria-pressed", isNo ? "true" : "false");
+            btn.setAttribute(
+              "aria-label",
+              isNo ? "Bytt språk til engelsk" : "Switch language to Norwegian (Bokmål)"
+            );
+          }
+        }
+
+        function currentLang() {
+          return document.documentElement.dataset.lang === "no" ? "no" : "en";
+        }
+
+        syncLangUi(currentLang());
+
+        document.addEventListener("click", function (event) {
+          var target = event.target;
+          if (!(target instanceof Element)) return;
+          var btn = target.closest("[data-lang-toggle]");
+          if (!btn) return;
+          var next = currentLang() === "no" ? "en" : "no";
+          try {
+            localStorage.setItem("site-lang", next);
+          } catch {}
+          try {
+            var url = new URL(window.location.href);
+            if (url.searchParams.has("lang")) {
+              url.searchParams.set("lang", next);
+              window.history.replaceState(null, "", url.toString());
+            }
+          } catch {}
+          syncLangUi(next);
+        });
+
+        window.addEventListener("pageshow", function (event) {
+          if (!event.persisted) return;
+          try {
+            var params = new URLSearchParams(window.location.search);
+            var q = params.get("lang");
+            if (q === "no" || q === "en") {
+              syncLangUi(q);
+              return;
+            }
+            var stored = localStorage.getItem("site-lang");
+            if (stored === "no" || stored === "en") {
+              syncLangUi(stored);
+            }
+          } catch {}
+        });
+      })();
+    </script>
 
     <script>
       import "../scripts/page-transition";

@@ -1,89 +1,109 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { getCollection } from "astro:content";
-import { sortBlogEntries, formatBlogDate, getReadingTime } from "../lib/blog";
-import { getLatestCreation, isExternal, projectHref, projectStatusLabel } from "../lib/projects";
 import { resumeProfile } from "../lib/resume";
-
-const allPosts = sortBlogEntries(await getCollection("blog"));
-const latestPost = allPosts[0];
-const latestCreation = getLatestCreation();
-const creationExternal = latestCreation ? isExternal(latestCreation) : false;
 ---
 
-<BaseLayout title="Home">
+<BaseLayout
+  title="Home"
+  titleNo="Hjem"
+  description="Eirik Breen — senior systems consultant in Oslo. Linux, hardware security, PCI DSS, and compliance-safe AI workflows."
+>
   <section class="home-intro">
-    <h1>i like sidequests</h1>
+    <h1 data-lang-content="en">systems, security, and practical ai infrastructure.</h1>
+    <h1 data-lang-content="no">systemer, sikkerhet og praktisk ai-infrastruktur.</h1>
 
-    <p class="home-id">eirik breen — senior systems consultant, oslo</p>
-
-    <p class="home-copy">
-      linux, homelabs, ai, and things that seemed like a good idea at midnight.
+    <p class="home-copy" data-lang-content="en">
+      eirik breen — senior systems consultant, oslo. linux, hardware security, pci dss, and compliance-safe ai workflows.
+    </p>
+    <p class="home-copy" data-lang-content="no">
+      eirik breen — senior systemkonsulent, oslo. linux, maskinvaresikkerhet, pci dss og trygge ai-arbeidsflyter.
     </p>
 
-    <nav class="home-links" aria-label="Explore the site">
-      <a href="/about">about</a>
-      <span aria-hidden="true">/</span>
-      <a href="/projects">made</a>
-      <span aria-hidden="true">/</span>
-      <a href="/resume">cv</a>
-      <span aria-hidden="true">/</span>
-      <a href="/blog">wrote</a>
-      <span aria-hidden="true">/</span>
-      <a href="/room">room</a>
-      <span aria-hidden="true">/</span>
-      <span class="home-links-tail">
-        <a href={resumeProfile.github} target="_blank" rel="noreferrer">github</a>
+    <div class="home-nav-row">
+      <nav class="home-links" aria-label="Explore the site">
+        <a href="/about">
+          <span data-lang-content="en">about</span>
+          <span data-lang-content="no">om</span>
+        </a>
         <span aria-hidden="true">/</span>
-        <span class="home-email">
-          <a href={`mailto:${resumeProfile.email}`} aria-describedby="home-email-tip">email</a>
-          <span id="home-email-tip" class="home-email-tip" role="tooltip">{resumeProfile.email}</span>
+        <a href="/projects">
+          <span data-lang-content="en">made</span>
+          <span data-lang-content="no">laget</span>
+        </a>
+        <span aria-hidden="true">/</span>
+        <a href="/resume">cv</a>
+        <span aria-hidden="true">/</span>
+        <a href="/blog">
+          <span data-lang-content="en">wrote</span>
+          <span data-lang-content="no">notater</span>
+        </a>
+        <span aria-hidden="true">/</span>
+        <a href="/room">
+          <span data-lang-content="en">room</span>
+          <span data-lang-content="no">rom</span>
+        </a>
+        <span aria-hidden="true">/</span>
+        <span class="home-links-tail">
+          <a href={resumeProfile.github} target="_blank" rel="noreferrer">github</a>
+          <span aria-hidden="true">/</span>
+          <span class="home-email">
+            <a href={`mailto:${resumeProfile.email}`} aria-describedby="home-email-tip">
+              <span data-lang-content="en">email</span>
+              <span data-lang-content="no">e-post</span>
+            </a>
+            <span id="home-email-tip" class="home-email-tip" role="tooltip">{resumeProfile.email}</span>
+          </span>
         </span>
-      </span>
-    </nav>
+      </nav>
 
-    {latestCreation && (
-      <section class="latest-block latest-creation" aria-labelledby="latest-creation-title">
-        <h2 id="latest-creation-title">
-          <a
-            href={projectHref(latestCreation)}
-            target={creationExternal ? "_blank" : undefined}
-            rel={creationExternal ? "noreferrer" : undefined}
-          >
-            {latestCreation.homeTitle ?? latestCreation.title}
-          </a>
-        </h2>
-        <p class="latest-label">
-          latest creation
-          {latestCreation.status === "soon" && (
-            <>
-              <span aria-hidden="true"> · </span>
-              <span class="latest-soon">{projectStatusLabel(latestCreation.status)}</span>
-            </>
-          )}
-        </p>
-        {latestCreation.homeCopy && latestCreation.homeCopy.length > 0 && (
-          <p class="latest-copy">{latestCreation.homeCopy.join("\n")}</p>
-        )}
-      </section>
-    )}
+      <button
+        type="button"
+        class="lang-toggle"
+        data-lang-toggle
+        aria-label="Switch language to Norwegian (Bokmål)"
+        aria-pressed="false"
+      >
+        <span class="lang-toggle-opt" data-lang-opt="en">EN</span>
+        <span class="lang-toggle-sep" aria-hidden="true">/</span>
+        <span class="lang-toggle-opt" data-lang-opt="no">NO</span>
+      </button>
+    </div>
 
-    {latestPost && (
-      <section class="latest-block latest-note" aria-labelledby="latest-note-title">
-        <h2 id="latest-note-title">
-          <a href={`/blog/${latestPost.slug}`}>{latestPost.data.title}</a>
-        </h2>
-        <p class="latest-label">
-          latest note
-          <span aria-hidden="true"> · </span>
-          <time datetime={latestPost.data.date.toISOString()}>{formatBlogDate(latestPost.data.date)}</time>
-          <span aria-hidden="true"> · </span>
-          {getReadingTime(latestPost)}
-          <span aria-hidden="true"> · </span>
-          <a href="/blog">{allPosts.length} in the archive</a>
-        </p>
-      </section>
-    )}
+    <section class="latest-block" aria-labelledby="featured-cloudmount-title">
+      <h2 id="featured-cloudmount-title">
+        <a href="https://github.com/ebreen/cloudmount" target="_blank" rel="noreferrer">
+          CloudMount
+        </a>
+      </h2>
+      <p class="latest-label">
+        <span data-lang-content="en">selected work · github.com/ebreen/cloudmount</span>
+        <span data-lang-content="no">utvalgt prosjekt · github.com/ebreen/cloudmount</span>
+      </p>
+      <p class="latest-copy" data-lang-content="en">
+        macOS menu-bar utility mounting Backblaze B2 buckets as native Finder volumes via Apple's FSKit—no FUSE, no kernel extensions.
+      </p>
+      <p class="latest-copy" data-lang-content="no">
+        macOS-verktøy i menylinjen som monterer Backblaze B2-bøtter som vanlige Finder-volumer via Apples FSKit — uten FUSE eller kjerneutvidelser.
+      </p>
+    </section>
+
+    <section class="latest-block" aria-labelledby="featured-modeltable-title">
+      <h2 id="featured-modeltable-title">
+        <a href="https://modeltable.dev" target="_blank" rel="noreferrer">
+          ModelTable
+        </a>
+      </h2>
+      <p class="latest-label">
+        <span data-lang-content="en">live · modeltable.dev</span>
+        <span data-lang-content="no">i drift · modeltable.dev</span>
+      </p>
+      <p class="latest-copy" data-lang-content="en">
+        Live LLM pricing tracker scraping first-party and marketplace catalogs on one zero-npm Cloudflare Worker with KV and edge caching.
+      </p>
+      <p class="latest-copy" data-lang-content="no">
+        Sanntidsoversikt over LLM-priser som henter prisdata direkte fra leverandører og markedsplasser på én Cloudflare Worker uten npm-avhengigheter.
+      </p>
+    </section>
   </section>
 </BaseLayout>
 
@@ -93,30 +113,19 @@ const creationExternal = latestCreation ? isExternal(latestCreation) : false;
     animation: home-intro-rise 1.2s cubic-bezier(0.16, 1, 0.3, 1) 140ms both;
   }
 
-  .home-id,
   .home-copy,
   .latest-label,
-  .latest-meta,
   .latest-copy {
     font-family: var(--font-mono);
   }
 
-  .home-id,
   h1,
   .home-copy,
   .home-links a,
   .latest-label,
-  .latest-meta,
   .latest-copy,
   .latest-block h2 a {
     text-shadow: 0 2px 22px rgba(6, 18, 48, 0.72);
-  }
-
-  .home-id {
-    margin: 1.15rem 0 0;
-    color: var(--text);
-    font-size: 0.78rem;
-    text-transform: lowercase;
   }
 
   h1 {
@@ -131,17 +140,25 @@ const creationExternal = latestCreation ? isExternal(latestCreation) : false;
 
   .home-copy {
     max-width: 32rem;
-    margin: 0.35rem 0 0;
+    margin: 1.15rem 0 0;
     color: var(--text-secondary);
     font-size: 0.86rem;
     line-height: 1.75;
+  }
+
+  .home-nav-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    margin-top: 1.15rem;
   }
 
   .home-links {
     display: flex;
     flex-wrap: wrap;
     gap: 0.35rem 0.8rem;
-    margin-top: 1.15rem;
     font-family: var(--font-display);
     font-size: 1.05rem;
   }
@@ -155,7 +172,7 @@ const creationExternal = latestCreation ? isExternal(latestCreation) : false;
     text-decoration-color: var(--faint);
   }
 
-  .home-links a:nth-of-type(4) {
+  .home-links a:nth-of-type(3) {
     color: var(--accent);
     text-decoration-color: currentColor;
   }
@@ -226,7 +243,6 @@ const creationExternal = latestCreation ? isExternal(latestCreation) : false;
   }
 
   .latest-label,
-  .latest-meta,
   .latest-copy {
     color: var(--muted);
     font-size: 0.66rem;
@@ -236,19 +252,6 @@ const creationExternal = latestCreation ? isExternal(latestCreation) : false;
 
   .latest-label {
     margin: 0.6rem 0 0;
-  }
-
-  .latest-label a {
-    color: inherit;
-    text-decoration-color: var(--faint);
-  }
-
-  .latest-label a:hover {
-    color: var(--accent);
-  }
-
-  .latest-soon {
-    color: var(--accent);
   }
 
   .latest-block h2 {
@@ -263,16 +266,11 @@ const creationExternal = latestCreation ? isExternal(latestCreation) : false;
     text-decoration-color: var(--faint);
   }
 
-  .latest-meta,
-  .latest-copy {
-    margin: 0.75rem 0 0;
-  }
-
   .latest-copy {
     max-width: 32rem;
+    margin: 0.75rem 0 0;
     letter-spacing: 0.03em;
     line-height: 1.7;
-    white-space: pre-line;
   }
 
   @media (max-width: 34rem) {
