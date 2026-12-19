@@ -8,7 +8,7 @@ const emailHref = `mailto:${resumeProfile.email}?subject=${encodeURIComponent("S
 <BaseLayout
   title="About"
   titleNo="Om"
-  description="Eirik Breen, senior systems consultant in Oslo. Eight years in regulated Linux infrastructure, Thales network HSMs, PCI DSS, FreeIPA/mTLS, and compliance-safe AI workflows."
+  description="Eirik Breen — senior systems consultant in Oslo. Regulated Linux infrastructure, hardware security, PCI DSS, and compliance-safe AI workflows."
 >
   <article class="page about-page">
     <div data-lang-content="en">
@@ -16,92 +16,28 @@ const emailHref = `mailto:${resumeProfile.email}?subject=${encodeURIComponent("S
         <h1 class="page-title">I build and run Linux infrastructure that has to pass an audit.</h1>
         <p class="page-meta">senior systems consultant · orange business (basefarm) · oslo</p>
         <p class="page-lede">
-          Eight years running high-availability Linux and security infrastructure across regulated enterprise, payment
-          systems, and emergency healthcare. Most of my work sits where production operations meet strict compliance:
-          redundant Thales network HSMs, PCI DSS-hardened RHEL estates, FreeIPA and mTLS identity controls, and Ansible
-          automation.
+          I work at the hard boundary of production Linux and enterprise security in Oslo—hardware security modules,
+          PCI DSS environments, and identity infrastructure where "probably fine" is not an engineering strategy.
         </p>
       </header>
 
-      <dl class="glance" aria-label="At a glance">
-        <div>
-          <dt>role</dt>
-          <dd>Senior Systems Consultant, Service Delivery · Orange Business (Basefarm)</dd>
-        </div>
-        <div>
-          <dt>security &amp; hsm</dt>
-          <dd>PCI DSS hardening &amp; audits, Thales Network HSMs (payShield 10K / Luna S750), key ceremonies, FreeIPA, mTLS / PKI</dd>
-        </div>
-        <div>
-          <dt>linux &amp; automation</dt>
-          <dd>RHEL, Ansible, NGINX, CI/CD pipelines, systemd, Bash, Python</dd>
-        </div>
-        <div>
-          <dt>observability</dt>
-          <dd>Telegraf, Wazuh, Splunk, Elastic Stack</dd>
-        </div>
-        <div>
-          <dt>containers &amp; ai</dt>
-          <dd>Managed K3s / MKS, Argo CD, Cilium, OpenBao / Vault, policy-safe agentic workflows</dd>
-        </div>
-        <div>
-          <dt>based</dt>
-          <dd>Oslo, Norway</dd>
-        </div>
-      </dl>
-
-      <section class="prose" aria-labelledby="work-heading-en">
-        <h2 class="section-title" id="work-heading-en">The work</h2>
+      <section class="prose" aria-label="Approach">
         <p>
-          At Orange Business, I serve as technical lead for a redundant Thales Network HSM deployment across
-          geographically separated data centers—covering architecture, key ceremonies, client mTLS integration, and
-          failover readiness—and own PCI DSS-compliant RHEL environments from baseline hardening and FreeIPA/SSH proxy
-          access controls through external audit evidence delivery.
+          Eight years across emergency healthcare communications, 24/7 incident response, and regulated enterprise
+          delivery shaped a simple bias: I prefer boring, deterministic systems over clever black boxes. Changes, access
+          boundaries, and automation should be legible enough to verify at 03:00.
         </p>
         <p>
-          Routine host provisioning, security baselines, and telemetry run through Ansible, CI/CD pipelines, Telegraf,
-          Wazuh, Splunk, and Elastic Stack, alongside managed Kubernetes (K3s/MKS) customer environments using Argo CD,
-          Cilium, and OpenBao. In regulated production, "probably fine" is not an engineering strategy: changes and
-          pipelines should be deterministic, reviewable, and clear enough for the next engineer on shift to verify.
-        </p>
-        <p>
-          Inside our delivery organization, I also help translate autonomous coding and operations agents into
-          practical, compliance-safe workflows—focusing on sandboxing, guardrails, and how AI tooling can speed up
-          engineering without weakening access control or audit trails.
-        </p>
-        <p>
-          I came up through 24/7 operations: first at HDO in Gjøvik maintaining Norway's emergency healthcare
-          communications infrastructure (Nødnett) for AMK dispatch centers, out-of-hours clinics, and hospital A&amp;E
-          departments (completing my trade certificate with distinction), and then as a senior on the Operations Center
-          incident roster at Orange Business before moving into consulting and architecture.
-        </p>
-        <p><a href="/resume">Read the full CV for dates, roles, and stack</a></p>
-      </section>
-
-      <section class="prose" aria-labelledby="projects-heading-en">
-        <h2 class="section-title" id="projects-heading-en">Independent software</h2>
-        <p>
-          Outside client delivery, I build small, focused systems utilities and infrastructure tools. Recent work
-          includes <a href="https://github.com/ebreen/cloudmount" target="_blank" rel="noreferrer">CloudMount</a>, a
-          macOS menu-bar utility mounting Backblaze B2 buckets as native Finder volumes via Apple's FSKit without FUSE
-          or kernel extensions, and <a href="https://modeltable.dev" target="_blank" rel="noreferrer">ModelTable</a>, a
-          live LLM pricing tracker running on a single zero-npm Cloudflare Worker. The full list lives on
-          <a href="/projects">the projects page</a>.
+          I bring that same operator skepticism to AI infrastructure—focusing on sandboxing, strict access controls, and
+          audit trails so autonomous tooling actually holds up inside compliance-bound teams. Outside client work, I
+          build small, focused systems utilities.
         </p>
       </section>
 
-      <section class="contact prose" aria-labelledby="contact-heading-en">
-        <h2 class="section-title" id="contact-heading-en">Write me</h2>
+      <section class="signoff prose" aria-label="Links and contact">
         <p>
-          Regulated Linux infrastructure, hardware security and PKI, PCI DSS engineering, or compliance-safe AI
-          infrastructure—my inbox is open.
-        </p>
-        <p class="cta">
-          <a href={emailHref}>{resumeProfile.email}</a>
-        </p>
-        <p class="secondary">
-          Full career history is on <a href="/resume">the CV</a>, or connect via
-          <a href={resumeProfile.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>.
+          Dates, roles, and the full stack are on <a href="/resume">the CV</a>, independent code lives under
+          <a href="/projects">made</a>, and I am reachable directly at <a href={emailHref}>{resumeProfile.email}</a>.
         </p>
       </section>
     </div>
@@ -111,92 +47,28 @@ const emailHref = `mailto:${resumeProfile.email}?subject=${encodeURIComponent("S
         <h1 class="page-title">Jeg bygger og drifter Linux-infrastruktur som tåler revisjon.</h1>
         <p class="page-meta">senior systemkonsulent · orange business (basefarm) · oslo</p>
         <p class="page-lede">
-          Åtte års erfaring med driftskritisk Linux- og sikkerhetsinfrastruktur innen regulert virksomhet,
-          betalingssystemer og akuttmedisin. Mesteparten av arbeidet mitt ligger der produksjonsdrift møter strenge krav
-          til etterlevelse: redundante Thales nettverks-HSM-er, PCI DSS-herdede RHEL-miljøer, tilgangs- og
-          mTLS-styring med FreeIPA, og Ansible-automatisering.
+          Jeg jobber i skjæringspunktet mellom kritisk Linux-drift og sikkerhet i Oslo — maskinvaresikkerhet (HSM),
+          PCI DSS-miljøer og identitetsinfrastruktur der «sikkert greit» ikke er en driftsstrategi.
         </p>
       </header>
 
-      <dl class="glance" aria-label="Kort oppsummert">
-        <div>
-          <dt>rolle</dt>
-          <dd>Senior systemkonsulent, Service Delivery · Orange Business (Basefarm)</dd>
-        </div>
-        <div>
-          <dt>sikkerhet &amp; hsm</dt>
-          <dd>PCI DSS-herding og revisjoner, Thales nettverks-HSM (payShield 10K / Luna S750), nøkkelseremonier, FreeIPA, mTLS / PKI</dd>
-        </div>
-        <div>
-          <dt>linux &amp; automatisering</dt>
-          <dd>RHEL, Ansible, NGINX, CI/CD-pipelines, systemd, Bash, Python</dd>
-        </div>
-        <div>
-          <dt>overvåking</dt>
-          <dd>Telegraf, Wazuh, Splunk, Elastic Stack</dd>
-        </div>
-        <div>
-          <dt>kontainere &amp; ai</dt>
-          <dd>Administrert K3s / MKS, Argo CD, Cilium, OpenBao / Vault, revisjonssikre agent-arbeidsflyter</dd>
-        </div>
-        <div>
-          <dt>lokasjon</dt>
-          <dd>Oslo</dd>
-        </div>
-      </dl>
-
-      <section class="prose" aria-labelledby="work-heading-no">
-        <h2 class="section-title" id="work-heading-no">Arbeidet</h2>
+      <section class="prose" aria-label="Tilnærming">
         <p>
-          Hos Orange Business er jeg teknisk prosjektleder for en redundant Thales Network HSM-leveranse på tvers av
-          geografisk adskilte datasentre — med ansvar for arkitektur, nøkkelseremonier, mTLS-integrasjon og
-          failover-testing — og bygger, herder og drifter PCI DSS-kompatible RHEL-miljøer fra sikkerhetsgrunnlinjer og
-          FreeIPA/SSH-proxykontroll til dokumentasjon i eksterne revisjoner.
+          Åtte år på tvers av nødnett i helsesektoren, 24/7-hendelseshåndtering og regulerte bedriftsleveranser har gitt
+          en enkel preferanse: jeg foretrekker forutsigbare, etterprøvbare systemer fremfor smarte svarte bokser.
+          Endringer, tilgangsgrenser og automatisering skal være lesbare klokken tre om natten.
         </p>
         <p>
-          Provisjonering, herdingsgrunnlinjer og revisjonsklar telemetri automatiseres med Ansible, CI/CD-pipelines,
-          Telegraf, Wazuh, Splunk og Elastic Stack, ved siden av drift av administrerte Kubernetes-miljøer (K3s/MKS) med
-          Argo CD, Cilium og OpenBao. I regulerte produksjonsmiljøer er ikke «sikkert greit» en driftsstrategi:
-          endringer og automatisering skal være sporbare, forutsigbare og enkle å etterprøve.
-        </p>
-        <p>
-          Internt i leveranseorganisasjonen bidrar jeg også til å ta i bruk kode- og driftsagenter i praktiske,
-          regelverkssikre arbeidsflyter — med vekt på sandkassing, sikkerhetsrammer og hvordan AI-verktøy kan
-          effektivisere teknisk arbeid uten å svekke tilgangskontroll eller revisjonsspor.
-        </p>
-        <p>
-          Bakgrunnen min kommer fra operativ 24/7-drift: først hos HDO på Gjøvik med drift av samfunnskritisk
-          nødkommunikasjon (Nødnett) for AMK-sentraler, legevakter og akuttmottak (hvor jeg tok fagbrev med karakteren
-          meget godt bestått), og deretter som senior i hendelsesteamet ved Operations Center hos Orange Business før
-          jeg gikk over i rådgivning og arkitektur.
-        </p>
-        <p><a href="/resume">Se hele CV-en for datoer, roller og teknisk stack</a></p>
-      </section>
-
-      <section class="prose" aria-labelledby="projects-heading-no">
-        <h2 class="section-title" id="projects-heading-no">Egne prosjekter</h2>
-        <p>
-          Ved siden av kundeoppdrag bygger jeg målrettede systemverktøy og mindre programvare. Blant nyere prosjekter er
-          <a href="https://github.com/ebreen/cloudmount" target="_blank" rel="noreferrer">CloudMount</a>, et
-          macOS-verktøy i menylinjen som monterer Backblaze B2-bøtter som vanlige Finder-volumer via Apples FSKit uten
-          FUSE eller kjerneutvidelser, og <a href="https://modeltable.dev" target="_blank" rel="noreferrer">ModelTable</a>,
-          en sanntidsoversikt over LLM-priser på én Cloudflare Worker uten npm-avhengigheter. Hele oversikten ligger på
-          <a href="/projects">prosjektsiden</a>.
+          Den samme operatørdisiplinen tar jeg med inn i arbeidet med AI-infrastruktur — med vekt på sandkassing, streng
+          tilgangskontroll og revisjonsspor slik at autonome verktøy faktisk fungerer trygt i regulerte team. Ved siden
+          av kundeoppdrag bygger jeg små, målrettede systemverktøy.
         </p>
       </section>
 
-      <section class="contact prose" aria-labelledby="contact-heading-no">
-        <h2 class="section-title" id="contact-heading-no">Ta kontakt</h2>
+      <section class="signoff prose" aria-label="Lenker og kontakt">
         <p>
-          Regulert Linux-infrastruktur, maskinvaresikkerhet og PKI, PCI DSS, eller trygg AI-infrastruktur — innboksen er
-          åpen.
-        </p>
-        <p class="cta">
-          <a href={emailHref}>{resumeProfile.email}</a>
-        </p>
-        <p class="secondary">
-          Fullstendig bakgrunn og tidslinje finnes i <a href="/resume">CV-en</a>, eller ta kontakt på
-          <a href={resumeProfile.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>.
+          Datoer, roller og teknisk stack ligger i <a href="/resume">CV-en</a>, egne verktøy finnes under
+          <a href="/projects">laget</a>, og du når meg direkte på <a href={emailHref}>{resumeProfile.email}</a>.
         </p>
       </section>
     </div>
@@ -208,69 +80,19 @@ const emailHref = `mailto:${resumeProfile.email}?subject=${encodeURIComponent("S
     width: min(100%, 40rem);
   }
 
+  .about-page .page-head {
+    margin-bottom: clamp(2.5rem, 6vw, 3.5rem);
+  }
+
   .about-page .page-title {
     max-width: 17ch;
     font-size: clamp(2.3rem, 5.6vw, 3.4rem);
     line-height: 1.04;
   }
 
-  .glance {
-    margin: 0 0 clamp(3rem, 7vw, 4rem);
+  .signoff {
+    margin-top: clamp(2.25rem, 5vw, 3rem);
+    padding-top: clamp(1.5rem, 3.5vw, 2rem);
     border-top: 1px solid var(--border);
-  }
-
-  .glance div {
-    display: grid;
-    grid-template-columns: 7.5rem minmax(0, 1fr);
-    gap: 1rem;
-    padding-block: 0.7rem;
-    border-bottom: 1px solid var(--border);
-  }
-
-  .glance dt {
-    padding-top: 0.15rem;
-    color: var(--muted);
-    font-family: var(--font-mono);
-    font-size: 0.66rem;
-    letter-spacing: 0.05em;
-  }
-
-  .glance dd {
-    margin: 0;
-    color: var(--text);
-    font-family: var(--font-sans);
-    font-size: 0.92rem;
-    line-height: 1.5;
-  }
-
-  section {
-    margin-top: clamp(2.75rem, 6vw, 3.5rem);
-  }
-
-  .contact {
-    padding-top: clamp(1.75rem, 4vw, 2.25rem);
-    border-top: 1px solid var(--border);
-  }
-
-  .cta {
-    margin: 0.4rem 0 1.25rem !important;
-  }
-
-  .cta a {
-    font-family: var(--font-display);
-    font-size: clamp(1.4rem, 3.2vw, 1.85rem);
-    letter-spacing: -0.02em;
-  }
-
-  .secondary {
-    color: var(--muted) !important;
-    font-size: 0.9rem !important;
-  }
-
-  @media (max-width: 34rem) {
-    .glance div {
-      grid-template-columns: 1fr;
-      gap: 0.15rem;
-    }
   }
 </style>

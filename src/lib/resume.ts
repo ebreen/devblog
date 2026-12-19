@@ -228,7 +228,7 @@ export const resumeLocales: Record<"en" | "no", ResumeLocale> = {
       {
         id: "linux",
         title: "Linux & Core Infrastructure",
-        items: ["RHEL", "systemd", "Bash", "Python", "NGINX"]
+        items: ["RHEL", "Bash", "Python", "NGINX"]
       },
       {
         id: "automation",
@@ -433,7 +433,7 @@ export const resumeLocales: Record<"en" | "no", ResumeLocale> = {
       {
         id: "linux",
         title: "Linux og kjerneinfrastruktur",
-        items: ["RHEL", "systemd", "Bash", "Python", "NGINX"]
+        items: ["RHEL", "Bash", "Python", "NGINX"]
       },
       {
         id: "automation",
